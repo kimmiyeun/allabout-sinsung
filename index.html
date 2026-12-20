@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전자명함 - 신성부자공인중개사</title>
+  <style>
+    :root {
+      --primary: #2e7d4f;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --text: #1b2420;
+      --muted: #5a6860;
+      --line: #e3e9e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 36px rgba(20, 40, 28, 0.09);
+    }
+
+    .hero {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 28px 22px 24px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.2);
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .office-name {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
+    }
+
+    .ceo {
+      font-size: 15px;
+      opacity: 0.96;
+    }
+
+    .ceo strong {
+      font-size: 17px;
+      margin-right: 4px;
+    }
+
+    .slogan {
+      margin-top: 8px;
+      font-size: 13px;
+      opacity: 0.9;
+      display: none;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-call {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-sms {
+      background: #f6f9f7;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .btn-kakao {
+      grid-column: span 2;
+      background: #fee500;
+      color: #191919;
+    }
+
+    .rows {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+
+    .label {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .value {
+      color: var(--text);
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .copy-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px dashed var(--primary);
+      background: #f3f9f5;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 12px 16px 16px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #fafcfb;
+      border-top: 1px solid var(--line);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(27, 36, 32, 0.92);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="hero">
+      <div class="badge" id="badge">대전 유성구 신성동</div>
+      <div class="avatar" id="avatar">🏠</div>
+      <h1 class="office-name" id="officeName">신성부자공인중개사</h1>
+      <p class="ceo"><strong id="ceoName">김미연</strong> <span id="position">대표 공인중개사</span></p>
+      <p class="slogan" id="slogan"></p>
+    </header>
+
+    <section class="content">
+      <div class="actions">
+        <a class="btn btn-call" id="callBtn" href="#">📞 전화 연결</a>
+        <a class="btn btn-sms" id="smsBtn" href="#">💬 문자 보내기</a>
+        <a class="btn btn-kakao" id="kakaoBtn" href="#" target="_blank" rel="noopener noreferrer">💛 카카오톡 오픈채팅</a>
+      </div>
+
+      <div class="rows">
+        <div class="row"><span class="label">휴대폰</span><span class="value" id="mobile">-</span></div>
+        <div class="row"><span class="label">대표전화</span><span class="value" id="phone">-</span></div>
+        <div class="row"><span class="label">주소</span><span class="value" id="address">-</span></div>
+        <div class="row"><span class="label">등록번호</span><span class="value" id="regNo">-</span></div>
+        <div class="row"><span class="label">사업자번호</span><span class="value" id="bizNo">-</span></div>
+      </div>
+
+      <button type="button" class="copy-btn" id="copyBtn">📍 주소 복사하기</button>
+    </section>
+
+    <footer class="footer" id="footer">신성동 · 연구단지 중개 안내</footer>
+  </main>
+
+  <div class="toast" id="toast">복사되었습니다.</div>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    fetch("./config.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error("config.json 로드 실패");
+        return res.json();
+      })
+      .then((data) => {
+        const office = data.office || {};
+
+        if (data.color) {
+          document.documentElement.style.setProperty("--primary", data.color);
+        }
+
+        const regionName = data.regions && data.regions[0] ? data.regions[0].name : "";
+        const badgeText = data.area ? `${regionName} ${data.area}동`.trim() : regionName;
+        if (badgeText) document.getElementById("badge").textContent = badgeText;
+
+        const photoSrc = office.photo || office.logo;
+        if (photoSrc) {
+          const avatar = document.getElementById("avatar");
+          const img = document.createElement("img");
+          img.src = encodeURI(photoSrc);
+          img.alt = `${office.ceo || "대표"} 사진`;
+          img.onerror = () => { avatar.textContent = "🏠"; };
+          avatar.innerHTML = "";
+          avatar.appendChild(img);
+        }
+
+        document.title = `${office.name || "전자명함"} - ${office.ceo || ""}`;
+        document.getElementById("officeName").textContent = office.name || "";
+        document.getElementById("ceoName").textContent = office.ceo || "";
+        document.getElementById("position").textContent = office.position || "";
+        document.getElementById("mobile").textContent = office.mobile || "-";
+        document.getElementById("phone").textContent = office.phone || "-";
+        document.getElementById("address").textContent = office.address || "-";
+        document.getElementById("regNo").textContent = office.regNo || "-";
+        document.getElementById("bizNo").textContent = office.bizNo || "-";
+
+        if (office.slogan) {
+          const sloganEl = document.getElementById("slogan");
+          sloganEl.textContent = office.slogan;
+          sloganEl.style.display = "block";
+        }
+
+        const callTarget = office.callMobile && office.mobile ? office.mobile : office.phone;
+        if (callTarget) {
+          document.getElementById("callBtn").href = `tel:${callTarget.replace(/[^0-9+]/g, "")}`;
+        }
+        if (office.mobile) {
+          document.getElementById("smsBtn").href = `sms:${office.mobile.replace(/[^0-9+]/g, "")}`;
+        }
+
+        const kakaoBtn = document.getElementById("kakaoBtn");
+        if (office.kakao) {
+          kakaoBtn.href = office.kakao;
+        } else {
+          kakaoBtn.style.display = "none";
+        }
+
+        const extras = data.news && Array.isArray(data.news.extra) ? data.news.extra.join(" · ") : "";
+        document.getElementById("footer").textContent =
+          `${data.area ? data.area + "동" : "지역"}${extras ? " · " + extras : ""} 중개 안내`;
+
+        document.getElementById("copyBtn").addEventListener("click", () => {
+          if (!office.address) return;
+          navigator.clipboard.writeText(office.address)
+            .then(() => showToast("주소가 복사되었습니다."))
+            .catch(() => showToast("주소를 직접 복사해 주세요."));
+        });
+      })
+      .catch(() => {
+        showToast("config.json을 불러오지 못했습니다.");
+      });
+  </script>
+</body>
+</html>
